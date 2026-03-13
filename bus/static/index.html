@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Majordomo Event Bus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="header">
+    <div class="header-left">
+      <h1>Majordomo</h1>
+      <span class="subtitle">Event Bus</span>
+    </div>
+    <div class="header-center">
+      <nav id="tab-nav">
+        <button class="tab-btn active" data-tab="events">Events</button>
+        <button class="tab-btn" data-tab="chat">Chat</button>
+        <button class="tab-btn" data-tab="subsystems">Subsystems</button>
+        <button class="tab-btn" data-tab="tools">Test Tools</button>
+        <button class="tab-btn" data-tab="chains">Chains</button>
+        <button class="tab-btn" data-tab="config">Config</button>
+        <button class="tab-btn" data-tab="buschat">Bus Chat</button>
+        <button class="tab-btn" data-tab="scheduler">Scheduler</button>
+      </nav>
+    </div>
+    <div class="header-right">
+      <span id="health-status" class="status-dot disconnected" title="Connecting..."></span>
+      <span id="health-text">--</span>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="tab-events" class="tab-panel active"></section>
+    <section id="tab-chat" class="tab-panel"></section>
+    <section id="tab-subsystems" class="tab-panel"></section>
+    <section id="tab-tools" class="tab-panel"></section>
+    <section id="tab-chains" class="tab-panel"></section>
+    <section id="tab-config" class="tab-panel"></section>
+    <section id="tab-buschat" class="tab-panel"></section>
+    <section id="tab-scheduler" class="tab-panel"></section>
+  </main>
+
+  <!-- LOD Detail Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Event Detail</h2>
+        <button id="modal-close" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-lod="0">LOD 0</button>
+        <button class="modal-tab" data-lod="1">LOD 1</button>
+        <button class="modal-tab" data-lod="2">LOD 2</button>
+        <button class="modal-tab" data-lod="3">LOD 3</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Prompt Overlay (shared by Chat + Bus Chat) -->
+  <div id="prompt-overlay" class="modal-overlay hidden">
+    <div class="modal" style="max-width:900px">
+      <div class="modal-header">
+        <h2 id="prompt-overlay-title">Prompt</h2>
+        <button class="modal-close" onclick="document.getElementById('prompt-overlay').classList.add('hidden')">&times;</button>
+      </div>
+      <div id="prompt-overlay-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

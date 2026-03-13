@@ -1,0 +1,41 @@
+services:
+  bus:
+    build: .
+    container_name: bus
+    restart: unless-stopped
+    ports:
+      - "8300:8300"
+    env_file:
+      - .env
+    environment:
+      - DB_PATH=/app/data/majordomo_bus.db
+      - OLLAMA_URL=http://ollama:11434
+      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_COLLECTION=agent_memories
+      - EMBEDDING_MODEL=nomic-embed-text
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
+      - DISCORD_URGENT_WEBHOOK_URL=${DISCORD_URGENT_WEBHOOK_URL:-}
+      - ARTIFACTS_ROOT=/app/artifacts
+    volumes:
+      - bus-data:/app/data
+      - ../artifacts:/app/artifacts
+    networks:
+      - n8n_default
+
+  discord-bot:
+    build: ../discord-bot
+    container_name: discord-bot
+    restart: unless-stopped
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - WEBHOOK_URL=http://n8n:5678/webhook/majordomo
+      - LISTEN_CHANNEL_IDS=${DISCORD_LISTEN_CHANNEL_IDS:-}
+    networks:
+      - n8n_default
+
+networks:
+  n8n_default:
+    external: true
+
+volumes:
+  bus-data:
